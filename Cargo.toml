@@ -1,0 +1,24 @@
+[package]
+name = "keonmd"
+version = "1.0.0"
+edition = "2024"
+description = "Lightweight native Windows Markdown viewer built with Rust and WebView2"
+license = "MIT"
+repository = "https://github.com/stardino2lab/KeonMD"
+
+[dependencies]
+pulldown-cmark = "0.13"
+rfd = "0.15"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tao = "0.33"
+wry = "0.51"
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
